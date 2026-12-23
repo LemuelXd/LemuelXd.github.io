@@ -22,7 +22,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Configure the environment variables in `.env.local` before using the contact form or weather service.
+Configure the environment variables in `.env.local` before using the contact form or weather service. The contact form sends a notification to the portfolio owner and an automatic acknowledgement to the visitor through Resend.
 
 ## Environment variables
 
@@ -33,7 +33,7 @@ Configure the environment variables in `.env.local` before using the contact for
 | `VITE_EMAILJS_TEMPLATE_ID` | Browser | EmailJS template identifier |
 | `VITE_EMAILJS_PUBLIC_KEY` | Browser | EmailJS public key (designed to be public) |
 
-Set these in Vercel Project Settings → Environment Variables for production deployments. Do not commit real credentials or `.env.local`.
+Set these in Vercel Project Settings → Environment Variables for production deployments. Do not commit real credentials or `.env.local`. For production, verify a sending domain in Resend and set `RESEND_FROM_EMAIL` to an address on that domain. The default Resend onboarding sender is only for limited testing.
 
 ## Scripts
 

@@ -94,28 +94,26 @@ export default function Contact() {
     setSubmitStatus('idle');
 
     try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name.trim(),
+          email: formData.email.trim(),
+          message: formData.message.trim(),
+        }),
+      });
 
-      if (!serviceId || !templateId || !publicKey) {
-        throw new Error('Contact form is not configured yet. Please email me directly.');
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(result.error || 'Unable to send your message right now.');
       }
-
-      await (await import('@emailjs/browser')).default.send(
-        serviceId,
-        templateId,
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          message: formData.message,
-          to_email: 'njorogelem@gmail.com',
-        },
-        publicKey
-      );
 
       setSubmitStatus('success');
       setFormData({ name: '', email: '', message: '' });
+      if (result.acknowledgementSent === false) {
+        console.warn('Message delivered, but visitor acknowledgement was not sent.');
+      }
     } catch (error) {
       console.error('Email send failed:', error);
       setSubmitStatus('error');
@@ -268,7 +266,7 @@ export default function Contact() {
                       <div>
                         <p className="font-medium">Message sent successfully!</p>
                         <p className="text-sm opacity-80">
-                          I'll get back to you as soon as possible.
+                          Thanks for reaching out. I'll respond within 24–48 business hours.
                         </p>
                       </div>
                     </motion.div>
