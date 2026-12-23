@@ -5,9 +5,9 @@ Personal portfolio built with React, TypeScript, Vite, Tailwind CSS and Framer M
 ## Live portfolio
 
 - **Primary deployment (Vercel):** https://portfolio-lemuel.vercel.app/
-- **GitHub Pages deployment:** https://lemuelxd.github.io/my-portfolio/
+- **GitHub Pages:** https://lemuelxd.github.io/
 
-Both deployments are built from the `main` branch. Vercel remains the primary production host; GitHub Actions builds and publishes the GitHub Pages mirror on every push to `main` and supports manual workflow runs.
+Both deployments are built from the `main` branch. Vercel remains the primary production host; GitHub Actions builds and publishes the GitHub Pages site on every push to `main` and supports manual workflow runs.
 
 ## Requirements
 
