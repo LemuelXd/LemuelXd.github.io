@@ -2,7 +2,12 @@
 
 Personal portfolio built with React, TypeScript, Vite, Tailwind CSS and Framer Motion.
 
-**Live site:** https://portfolio-lemuel.vercel.app/
+## Live portfolio
+
+- **Primary deployment (Vercel):** https://portfolio-lemuel.vercel.app/
+- **GitHub Pages deployment:** https://lemuelxd.github.io/my-portfolio/
+
+Both deployments are built from the `main` branch. Vercel remains the primary production host; GitHub Actions builds and publishes the GitHub Pages mirror on every push to `main` and supports manual workflow runs.
 
 ## Requirements
 
@@ -43,4 +48,10 @@ The production build is minified and source maps are disabled. This makes the de
 
 ## Deployment
 
-The main site is deployed on Vercel. Add the environment variables above in the Vercel dashboard, then redeploy. The GitHub Pages workflow is retained as an optional CI/deployment workflow.
+### Vercel
+
+The primary site is deployed on Vercel. Configure the environment variables above in Vercel Project Settings → Environment Variables, then redeploy when needed.
+
+### GitHub Pages
+
+The `.github/workflows/deploy.yml` workflow runs on pushes to `main` and can also be started manually from the GitHub Actions tab. It installs dependencies, runs `npm run build`, adds a `404.html` fallback for client-side routes, and publishes the `dist/` directory to GitHub Pages.
