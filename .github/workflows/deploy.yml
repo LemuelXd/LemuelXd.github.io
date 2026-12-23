@@ -1,7 +1,8 @@
 name: Build and deploy to GitHub Pages
 
 on:
-  # Vercel is the production host; keep GitHub Pages available as an opt-in manual deployment.
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -33,6 +34,8 @@ jobs:
         run: npm run build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Add SPA fallback for client-side routes
+        run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
