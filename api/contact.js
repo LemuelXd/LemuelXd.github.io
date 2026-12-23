@@ -56,7 +56,7 @@ export default async function handler(req, res) {
   const name = clean(body.name, 100);
   const email = clean(body.email, 254).toLowerCase();
   const message = clean(body.message, MAX_MESSAGE_LENGTH);
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
 
   if (!name || !emailPattern.test(email) || message.length < 10) {
     return res.status(400).json({ error: "Please provide a valid name, email address, and message of at least 10 characters." });
@@ -64,7 +64,7 @@ export default async function handler(req, res) {
 
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
-  const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
+  const safeMessage = escapeHtml(message).replace(/\\n/g, "<br>");
 
   try {
     await sendEmail(apiKey, {
@@ -73,11 +73,18 @@ export default async function handler(req, res) {
       reply_to: email,
       subject: `New portfolio message from ${name}`,
       html: `<h2>New portfolio contact message</h2><p><strong>Name:</strong> ${safeName}</p><p><strong>Email:</strong> ${safeEmail}</p><p><strong>Message:</strong><br>${safeMessage}</p>`,
-      text: `New portfolio contact message\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+      text: `New portfolio contact message\\n\\nName: ${name}\\nEmail: ${email}\\n\\nMessage:\\n${message}`,
     });
   } catch (error) {
     console.error("Resend owner notification failed:", error.message);
     return res.status(502).json({ error: "Your message could not be delivered. Please try again or email me directly." });
+  }
+
+  // Resend's shared onboarding sender is test-only and cannot send to arbitrary
+  // visitor addresses. Skip the acknowledgement until a verified domain is used.
+  const isTestingSender = from.toLowerCase().includes("@resend.dev");
+  if (isTestingSender) {
+    return res.status(200).json({ ok: true, acknowledgementSent: false, testingMode: true });
   }
 
   let acknowledgementSent = true;
@@ -87,7 +94,7 @@ export default async function handler(req, res) {
       to: [email],
       subject: "Thanks for contacting Lemuel",
       html: `<p>Hi ${safeName},</p><p>Thanks for reaching out through my portfolio. I've received your message and will get back to you within <strong>24–48 business hours</strong>.</p><p>Best regards,<br>Lemuel Njoroge</p>`,
-      text: `Hi ${name},\n\nThanks for reaching out through my portfolio. I've received your message and will get back to you within 24–48 business hours.\n\nBest regards,\nLemuel Njoroge`,
+      text: `Hi ${name},\\n\\nThanks for reaching out through my portfolio. I've received your message and will get back to you within 24–48 business hours.\\n\\nBest regards,\\nLemuel Njoroge`,
     });
   } catch (error) {
     acknowledgementSent = false;
